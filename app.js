@@ -411,7 +411,7 @@
           master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.5);
         } else {
           mode = "spotify";
-          player.hidden = false;
+          if (player) player.hidden = false;
           if (spot) { if (spun) spot.resume(); else { spot.play(); spun = true; pos = 0; } playing = true; stamp = performance.now(); }
         }
       },
