@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:300 18px/1.6 "Jost",syst
 .defs{position:absolute;width:0;height:0}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2,p{margin:0}
-.brush{font:400 clamp(64px,11vw,120px)/1 "Mr Dafoe",cursive;white-space:nowrap}
+.brush{font:400 clamp(44px,14vw,120px)/1 "Mr Dafoe",cursive;white-space:nowrap}
 .sub{font-size:clamp(19px,2vw,22px);font-weight:400}
 .small{font-size:15px;color:var(--soft)}
 
@@ -99,7 +99,7 @@ h1,h2,p{margin:0}
 .say{position:fixed;z-index:5;font:400 34px/1 "Mr Dafoe",cursive;color:var(--fg);pointer-events:none;transform:translate(-50%,-50%) rotate(var(--r));animation:say .9s steps(6) forwards}
 .say.big{font-size:56px;animation-duration:1.6s}
 @keyframes say{0%{opacity:0;margin-top:6px}20%{opacity:1}70%{opacity:1}100%{opacity:0;margin-top:-26px}}
-.gate-hint{margin-top:6px;font-size:13px;color:var(--soft)}.gate-t{font-size:clamp(64px,11vw,110px);line-height:1.05}
+.gate-hint{margin-top:6px;font-size:13px;color:var(--soft)}.gate-t{font-size:clamp(46px,15vw,110px);line-height:1.05}
 .gate-sub{font-size:20px}
 .gate-b{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px}
 .gate-go{border:0;background:var(--fg);color:var(--bg);font:400 18px/1 "Jost",sans-serif;padding:17px 30px;border-radius:999px;cursor:pointer;transition:transform .2s}
