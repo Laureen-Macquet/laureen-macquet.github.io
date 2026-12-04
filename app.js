@@ -912,6 +912,7 @@
   function renderTotals(t) {
     const yes = t.personnes || 0;
     const line = $("#t-line");
+    if (!line) return; // les stats ne sont plus affichées sur le site
     if (!t.reponses) {
       line.textContent = "Personne n'a encore répondu. À toi de lancer la fête.";
       $("#t-detail").textContent = "";
@@ -949,7 +950,7 @@
       const j = await r.json();
       if (j.ok) renderTotals(j.totals);
     } catch {
-      $("#t-line").textContent = "Le compteur ne répond pas pour le moment.";
+      const tl = $("#t-line"); if (tl) tl.textContent = "Le compteur ne répond pas pour le moment.";
     }
   }
 
