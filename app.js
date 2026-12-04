@@ -954,7 +954,32 @@
     }
   }
 
+  // une réponse = un mail pour toi, via Web3Forms
+  async function mail(p) {
+    if (!CONFIG.mailKey) return; // plus de formulaire sur le site
+    const oui = p.present === "oui";
+    const parts = [p.repas && "le repas (19h30)", p.verre && "la soirée (22h30)"].filter(Boolean).join(" et ");
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: CONFIG.mailKey,
+        subject: oui ? `Anniv : ${p.nom} vient (${p.nombre} ${p.nombre > 1 ? "personnes" : "personne"})` : `Anniv : ${p.nom} ne vient pas`,
+        from_name: "Invitation anniv 18 décembre",
+        "Prénom": p.nom,
+        "Réponse": oui ? "Je viens" : "Je ne viens pas",
+        "Nombre de personnes": oui ? p.nombre : 0,
+        "Présent pour": oui ? parts : "—",
+        "Petit mot": p.message || "—",
+        botcheck: "",
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error(j.message || "mail");
+  }
+
   async function send(payload) {
+    await mail(payload);
     if (!CONFIG.endpoint) {
       const list = store.get("rsvp-demo", []).filter((r) => norm(r.nom) !== norm(payload.nom));
       list.push(payload);
@@ -971,6 +996,8 @@
     return j.totals;
   }
 
+  // le formulaire a été retiré du site : ce bloc ne tourne que s'il est présent dans la page
+  if ($("#form")) {
   /* ---------- la réponse : on construit un gâteau ---------- */
   // c'est mon gâteau d'anniversaire, et chaque invité aide à le construire :
   // prénom = la base ; « je viens » = le deuxième étage ; repas / soirée = le glaçage ;
@@ -1246,6 +1273,7 @@
   setNb(1);
   const mine = store.get("rsvp-mine", null);
   if (mine && mine.nom) { fill(mine); showDone(mine); }
+  }
   loadTotals();
   if (CONFIG.endpoint) setInterval(() => { if (!document.hidden) loadTotals(); }, 30000);
 }

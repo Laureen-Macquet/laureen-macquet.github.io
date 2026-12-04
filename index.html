@@ -29,7 +29,6 @@
   <a href="#haut" class="mark">18.12</a>
   <div class="bar-r">
     <button type="button" class="sound" id="sound" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-l">Son coupé</span></button>
-    <a href="#reponse" class="go-rsvp">Je réponds</a>
   </div>
 </header>
 
@@ -220,7 +219,6 @@
         </div>
         <div class="cap" data-i="3">
           <p class="brush">Tu viens ?</p>
-          <p class="small">Réponds avant le 14 décembre</p>
           <p class="count"></p>
         </div>
       </div>
@@ -230,65 +228,7 @@
   </section>
 
   <!-- ======== RÉPONSE ======== -->
-<section class="rsvp" id="reponse">
-    <div class="rsvp-in cakebox">
-      <h2 class="visually-hidden">Ta réponse</h2>
-      <div class="cake-wrap"><svg id="cake" class="cake" viewBox="20 90 360 380" aria-hidden="true"></svg></div>
 
-      <div class="cake-ui">
-        <form id="form" class="flow" novalidate>
-          <div class="step on" data-step="1">
-            <p class="flow-k">Aide-moi à construire mon gâteau · 1 / 3</p>
-            <label class="flow-q" for="nom">Ton prénom</label>
-            <input id="nom" class="flow-in" name="nom" autocomplete="given-name" maxlength="18" placeholder="Camille" enterkeyhint="next">
-            <p class="err" id="err-nom" hidden>Il me faut ton prénom.</p>
-            <div class="flow-nav"><button type="button" class="pill" id="next1">Poser la base</button><span class="hint">ou Entrée ↵</span></div>
-          </div>
-
-          <div class="step" data-step="2">
-            <p class="flow-k">2 / 3</p>
-            <p class="flow-q">Alors <span class="who"></span>, tu viens ?</p>
-            <fieldset class="papers">
-              <legend class="visually-hidden">Tu viens ?</legend>
-              <label class="paper"><input type="radio" name="present" value="oui"><span class="brush">Je viens</span><small>un étage de plus au gâteau</small></label>
-              <label class="paper"><input type="radio" name="present" value="non"><span class="brush">Je ne viens pas</span><small>et le gâteau rate…</small></label>
-            </fieldset>
-            <p class="err" id="err-send" hidden></p>
-            <button type="button" class="back" id="back1">← Changer de prénom</button>
-          </div>
-
-          <div class="step" data-step="3">
-            <p class="flow-k">3 / 3</p>
-            <p class="flow-q">Tu seras là pour…</p>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" id="repas"><span>Le repas · 19h30</span></label>
-              <label class="chip"><input type="checkbox" id="verre"><span>La soirée · 22h30</span></label>
-            </div>
-            <p class="err" id="err-parts" hidden>Choisis au moins l'un des deux.</p>
-            <div class="persons" role="group" aria-label="Nombre de personnes">
-              <span class="flow-l">Nous serons</span>
-              <button type="button" id="minus" aria-label="Une personne de moins">−</button>
-              <output id="nb" aria-live="polite">1</output>
-              <button type="button" id="plus" aria-label="Une personne de plus">+</button>
-              <span class="flow-l" id="nb-unit">personne · une bougie chacun</span>
-            </div>
-            <label class="flow-l" for="msg">Un mot</label>
-            <input id="msg" class="flow-in small" maxlength="300" placeholder="facultatif">
-            <p class="err" id="err-send2" hidden></p>
-            <div class="flow-nav"><button type="submit" class="pill" id="send"><span>Allumer les bougies</span></button><button type="button" class="back" id="back2">← Retour</button></div>
-          </div>
-        </form>
-
-        <div class="flow done" id="done" hidden>
-          <p class="brush done-title" id="done-title">Merci !</p>
-          <p class="done-text" id="done-text"></p>
-          <p class="hint" id="done-hint"></p>
-          <button class="back" type="button" id="edit">Modifier ma réponse</button>
-        </div>
-
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">À très vite.</footer>
