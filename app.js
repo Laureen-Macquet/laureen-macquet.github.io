@@ -661,6 +661,10 @@
       return;
     }
     play.knocks = [now];
+    // un seul coup : quelqu'un vient regarder par le judas (sauf si on refrappe aussitôt pour entrer)
+    setTimeout(() => {
+      if (!gate.classList.contains("open") && play.knocks[0] === now) peek();
+    }, 520);
   }
   let peeking = 0;
   function peek() {
