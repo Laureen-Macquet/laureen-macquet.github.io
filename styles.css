@@ -112,11 +112,7 @@ body.locked{overflow:hidden}
 .cap .count{font-size:15px;color:var(--soft);margin-top:6px}
 
 /* lecteur Spotify (si pas de fichier audio) */
-.player{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:min(320px,calc(100vw - 32px));animation:stepin .6s ease backwards}
-.player-l{margin:0 0 6px;font-size:13px;color:var(--soft)}
-.player.away{transform:translateY(140%);opacity:0;pointer-events:none}
-.player{transition:transform .5s ease,opacity .5s ease}
-.player iframe{display:block;border:0;border-radius:12px;box-shadow:0 10px 30px color-mix(in srgb,var(--fg) 22%,transparent)}
+.player{position:fixed;left:0;bottom:0;width:300px;height:80px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden}
 
 /* éclats quand on touche la scène */
 .spark{position:fixed;z-index:35;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);background:var(--fg);pointer-events:none;rotate:45deg;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
