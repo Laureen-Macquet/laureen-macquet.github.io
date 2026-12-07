@@ -10,6 +10,10 @@
   const $$ = (s) => [...document.querySelectorAll(s)];
   const NS = "http://www.w3.org/2000/svg";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // téléphones et tablettes : version allégée (pas de filtre de tremblement sur la grande scène,
+  // caméra déplacée par la carte graphique au lieu de redessiner le dessin à chaque image)
+  const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
+  if (lite) document.documentElement.classList.add("lite");
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -151,6 +155,7 @@
       holes.forEach(([r, cls]) => mk("path", { d: r, style: "fill:#000;opacity:1;animation:none", filter: `url(#${cls}-fo)` }, m));
       el.setAttribute("mask", `url(#hand-out-${n++})`);
     });    groups.forEach((g) => layer.append(g));
+    if (lite) layer.removeAttribute("filter");
     if (!reduce) {
       // apparition : du centre vers les bords, image par image
       const max = Math.max(...shapes.map((el) => +el.dataset.c || 0), 1);
@@ -478,7 +483,7 @@
   function beatLoop() {
     const b = Music.level();
     pulse += (b - pulse) * (b > pulse ? 0.6 : 0.18);
-    document.body.style.setProperty("--beat", pulse.toFixed(3));
+    if (!lite) document.body.style.setProperty("--beat", pulse.toFixed(3));
     storyReq();
     if (Music.on || pulse > 0.01) requestAnimationFrame(beatLoop);
     else document.body.style.setProperty("--beat", "0");
@@ -782,7 +787,9 @@
     const disp = document.querySelector("#wob feDisplacementMap");
     const lerp = (a, b, t) => a + (b - a) * t;
     const ease = (t) => t * t * (3 - 2 * t);
-    let cur = -1, ticking = false, sx = 0, sy = 0;
+    let cur = -1, ticking = false, sx = 0, sy = 0, settle = 0;
+    // mobile : cadre fixe qui englobe tous les plans ; seul le zoom CSS change ensuite
+    if (lite) svg.setAttribute("viewBox", `-27 ${(277 - 300 * 554.6 / 547.1).toFixed(2)} 600 ${(600 * 554.6 / 547.1).toFixed(2)}`);
 
     function frame() {
       ticking = false;
@@ -798,14 +805,25 @@
       const beat = pulse;
       const cx = lerp(a[0], b[0], t), cy = lerp(a[1], b[1], t), w = lerp(a[2], b[2], t) * (1 - beat * 0.018);
       // zoom vectoriel (viewBox) : le dessin est recalculé à chaque image, donc toujours net
-      const h = w * (554.6 / 547.1);
-      svg.setAttribute("viewBox", `${(cx - w / 2).toFixed(2)} ${(cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
-      // le tremblement du trait garde la même amplitude quel que soit le zoom
-      const k = (5 * w / 547.1).toFixed(2);
-      if (disp && disp.getAttribute("scale") !== k) disp.setAttribute("scale", k);
-      // le dessin suit doucement le regard (souris ou téléphone incliné), d'un seul bloc
       sx += (nx - sx) * 0.12; sy += (ny - sy) * 0.12;
-      cam.style.transform = `translate(${(sx * -18).toFixed(1)}px,${(sy * -12).toFixed(1)}px)`;
+      const look = `translate(${(sx * -18).toFixed(1)}px,${(sy * -12).toFixed(1)}px)`;
+      if (lite) {
+        // mobile : le dessin reste fixe, c'est la carte graphique qui zoome et déplace l'image
+        const W0 = 600, k = cam.clientWidth / W0;
+        cam.style.transform = `${look} scale(${(W0 / w).toFixed(4)}) translate(${((273 - cx) * k).toFixed(1)}px,${((277 - cy) * k).toFixed(1)}px)`;
+        cam.style.willChange = "transform";
+        clearTimeout(settle);
+        // une fois le défilement arrêté, le navigateur redessine l'image bien nette
+        settle = setTimeout(() => { cam.style.willChange = "auto"; }, 220);
+      } else {
+        const h = w * (554.6 / 547.1);
+        svg.setAttribute("viewBox", `${(cx - w / 2).toFixed(2)} ${(cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+        // le tremblement du trait garde la même amplitude quel que soit le zoom
+        const k = (5 * w / 547.1).toFixed(2);
+        if (disp && disp.getAttribute("scale") !== k) disp.setAttribute("scale", k);
+        // le dessin suit doucement le regard (souris), d'un seul bloc
+        cam.style.transform = look;
+      }
 
       const on = Math.round(f);
       if (on !== cur) {

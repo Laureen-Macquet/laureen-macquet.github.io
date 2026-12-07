@@ -331,6 +331,8 @@ main,.foot{position:relative;z-index:1}
   .cam{width:min(94vw,56svh)}
   .dots{display:none}
 }
+/* mobile allégé : pas de paillettes qui tournent en continu */
+.lite .flecks,.lite .flecks i{animation:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
